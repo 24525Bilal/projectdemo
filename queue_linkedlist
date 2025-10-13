@@ -1,0 +1,155 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Define structure for a queue node
+struct Node {
+    int data;              // value of the node
+    struct Node* next;     // pointer to next node
+};
+
+// Define front and rear pointers (start and end of queue)
+struct Node* front = NULL;
+struct Node* rear = NULL;
+
+// ============================== ENQUEUE (INSERT) ==============================
+void enqueue(int value) {
+    // Create a new node dynamically
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    // Case 1: If queue is empty
+    if (front == NULL && rear == NULL) {
+        front = rear = newNode;
+    }
+    // Case 2: Queue already has elements
+    else {
+        rear->next = newNode;  // Link the new node at the end
+        rear = newNode;        // Move rear pointer to the new node
+    }
+
+    printf("%d enqueued into queue.\n", value);
+}
+
+// ============================== DEQUEUE (DELETE) ==============================
+void dequeue() {
+    // If queue is empty
+    if (front == NULL) {
+        printf("Queue Underflow! No elements to dequeue.\n");
+        return;
+    }
+
+    // Store the node to be deleted
+    struct Node* temp = front;
+    printf("%d dequeued from queue.\n", front->data);
+
+    // Move front to next node
+    front = front->next;
+
+    // If the queue becomes empty, set rear to NULL
+    if (front == NULL)
+        rear = NULL;
+
+    free(temp); // Free memory of deleted node
+}
+
+// ============================== PEEK (FRONT ELEMENT) ==============================
+void peek() {
+    if (front == NULL) {
+        printf("Queue is empty.\n");
+    } else {
+        printf("Front element is: %d\n", front->data);
+    }
+}
+
+// ============================== DISPLAY QUEUE ==============================
+void display() {
+    if (front == NULL) {
+        printf("Queue is empty.\n");
+        return;
+    }
+
+    struct Node* temp = front;
+    printf("Queue elements: ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+// ============================== MAIN FUNCTION ==============================
+int main() {
+    int choice, value;
+
+    while (1) {
+        printf("\n===== Queue using Linked List Menu =====\n");
+        printf("1. Enqueue (Insert)\n");
+        printf("2. Dequeue (Delete)\n");
+        printf("3. Peek (Front Element)\n");
+        printf("4. Display Queue\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter value to enqueue: ");
+                scanf("%d", &value);
+                enqueue(value);
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                peek();
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                printf("Exiting program...\n");
+                exit(0);
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+
+
+//output
+''''
+===== Queue using Linked List Menu =====
+1. Enqueue (Insert)
+2. Dequeue (Delete)
+3. Peek (Front Element)
+4. Display Queue
+5. Exit
+Enter your choice: 1
+Enter value to enqueue: 10
+10 enqueued into queue.
+
+Enter your choice: 1
+Enter value to enqueue: 20
+20 enqueued into queue.
+
+Enter your choice: 4
+Queue elements: 10 20
+
+Enter your choice: 3
+Front element is: 10
+
+Enter your choice: 2
+10 dequeued from queue.
+
+Enter your choice: 4
+Queue elements: 20
+
+''''
